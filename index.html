@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetDesk — Network Support System</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       LOADING SCREEN
+  ══════════════════════════════════════ -->
+  <div id="loadingScreen">
+    <div class="loader-logo">Net<span>Desk</span></div>
+    <div class="loader-bar">
+      <div class="loader-fill"></div>
+    </div>
+    <div class="loader-text">Initializing system...</div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       AUTH SCREEN
+  ══════════════════════════════════════ -->
+  <div id="authScreen">
+    <div class="auth-container">
+
+      <!-- Left brand panel -->
+      <div class="auth-brand">
+        <div class="brand-grid"></div>
+        <div class="brand-logo">Net<span>Desk</span></div>
+        <div class="brand-tagline">
+          Enterprise Network Support &amp; Incident Management System
+        </div>
+        <div class="brand-features">
+          <div class="brand-feat">
+            <div class="brand-feat-icon">🤖</div>
+            AI-powered complaint resolution
+          </div>
+          <div class="brand-feat">
+            <div class="brand-feat-icon">🔑</div>
+            Role-based access control
+          </div>
+          <div class="brand-feat">
+            <div class="brand-feat-icon">⚡</div>
+            Real-time ticket tracking
+          </div>
+          <div class="brand-feat">
+            <div class="brand-feat-icon">📊</div>
+            Admin analytics dashboard
+          </div>
+        </div>
+      </div>
+
+      <!-- Right form panel -->
+      <div class="auth-form-panel">
+        <!-- Tab switcher -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+          <button class="auth-tab" onclick="switchAuthTab('register')">New User</button>
+        </div>
+
+        <!-- LOGIN PANEL -->
+        <div class="auth-panel active" id="loginPanel">
+          <div class="auth-title">Welcome Back</div>
+          <div class="auth-sub">Sign in with your company ID or email</div>
+          <div class="auth-error" id="loginError"></div>
+
+          <div class="form-group">
+            <label class="form-label">Company ID or Email</label>
+            <input
+              type="text"
+              class="form-input"
+              id="loginId"
+              placeholder="EMP001 or user@company.com"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="loginPass"
+              placeholder="Enter your password"
+              onkeydown="if(event.key==='Enter') doLogin()"
+            />
+          </div>
+          <button class="btn btn-primary" onclick="doLogin()">Sign In →</button>
+          <p class="auth-switch-text">
+            New user?
+            <a href="#" onclick="switchAuthTab('register')">Create account</a>
+          </p>
+        </div>
+
+        <!-- REGISTER PANEL -->
+        <div class="auth-panel" id="registerPanel">
+          <div class="auth-title">Create Account</div>
+          <div class="auth-sub">Register as a new user to submit support requests</div>
+          <div class="auth-error" id="regError"></div>
+          <div class="auth-success" id="regSuccess"></div>
+
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="regName" placeholder="John Doe" />
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="regEmail" placeholder="you@email.com" />
+            </div>
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Phone (optional)</label>
+              <input type="tel" class="form-input" id="regPhone" placeholder="+263 7X XXX XXXX" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:18px">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="regPass" placeholder="Create a strong password" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input
+              type="password"
+              class="form-input"
+              id="regPass2"
+              placeholder="Repeat your password"
+              onkeydown="if(event.key==='Enter') doRegister()"
+            />
+          </div>
+          <button class="btn btn-primary" onclick="doRegister()">Create Account →</button>
+          <p class="auth-switch-text">
+            Already have an account?
+            <a href="#" onclick="switchAuthTab('login')">Sign in</a>
+          </p>
+        </div>
+      </div><!-- /auth-form-panel -->
+    </div><!-- /auth-container -->
+  </div><!-- /authScreen -->
+
+  <!-- ══════════════════════════════════════
+       APP SHELL
+  ══════════════════════════════════════ -->
+  <div id="appShell">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="topnav">
+      <button class="hamburger" id="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-logo">Net<span>Desk</span></div>
+      <div class="nav-breadcrumb">
+        <span>›</span>
+        <strong id="navContext">Dashboard</strong>
+      </div>
+      <div class="nav-right">
+        <div class="nav-badge">
+          <span class="nav-badge-dot"></span>
+          <span id="navRoleBadge">User</span>
+        </div>
+        <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+      </div>
+    </nav>
+
+    <div class="app-body">
+      <!-- Mobile sidebar overlay -->
+      <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div id="sidebarContent"></div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA (rendered by JS) -->
+      <main class="main-content" id="mainContent"></main>
+    </div>
+  </div><!-- /appShell -->
+
+  <!-- ══════════════════════════════════════
+       MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBody"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       TOAST CONTAINER
+  ══════════════════════════════════════ -->
+  <div id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
